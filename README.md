@@ -25,11 +25,11 @@
 
 ### 👨‍💻 Sobre mim
 
-Construo projetos que conectam **dados brutos a perguntas de negócio**. Meu foco é **Engenharia e Análise de Dados**, combinando **Python, SQL e PostgreSQL** para extrair informações, estruturar bases relacionais e desenvolver análises sobre receita, operações e séries meteorológicas.
+Construo projetos de **Engenharia e Análise de Dados** com **Python, SQL e PostgreSQL**: pipelines que leem e tipam dados públicos, modelos relacionais e análises que respondem a perguntas de negócio.
 
-Da leitura de arquivos do **INMET** à análise de contratos e recebimentos no **Nexus-Cloud**, trabalho com problemas concretos: preservar a origem dos dados, representar regras de negócio e transformar consultas em informações que possam ser interpretadas e verificadas.
+Hoje trabalho em três frentes: um pipeline com as séries históricas do **INMET**, uma análise financeira completa com dashboard publicado (**Nexus Cloud**) e um laboratório de SQL com fontes públicas reais (**SQL Lab**).
 
-Complemento essa base com **APIs REST em FastAPI**, ambientes com **Docker** e testes automatizados com **pytest e GitHub Actions** — ferramentas que aplico na validação, persistência e disponibilização de dados.
+Também desenvolvo **APIs REST em FastAPI**, com **Docker**, testes em **pytest** e integração contínua no **GitHub Actions**.
 
 ---
 
@@ -38,7 +38,7 @@ Complemento essa base com **APIs REST em FastAPI**, ambientes com **Docker** e t
 | Área | Tecnologias |
 | :--- | :--- |
 | **Linguagens e banco de dados** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) |
-| **Análise e exploração** | ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square) |
+| **Análise e exploração** | ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) |
 | **APIs e persistência** | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white) |
 | **Ambiente e versionamento** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![uv](https://img.shields.io/badge/uv-DE5FE9?style=flat-square&logo=astral&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) |
 | **Testes e integração contínua** | ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) |
@@ -47,48 +47,45 @@ Complemento essa base com **APIs REST em FastAPI**, ambientes com **Docker** e t
 
 ### 🚀 Projetos em destaque
 
-#### 📊 [Nexus-Cloud](https://github.com/Victor-TelesF/Nexus-Cloud) · Inteligência de dados e análise financeira
+#### 🌦️ [INMET Weather Pipeline](https://github.com/Victor-TelesF/INMET-Weather-Pipeline) · Engenharia de dados
 
-**Da contratação ao dinheiro em caixa:** análise da operação de uma empresa fictícia de infraestrutura em nuvem B2B, com uma base sintética de **1.000 clientes e 5.000 contratos**.
+Pipeline para as séries históricas das estações meteorológicas automáticas do **INMET**, dos CSVs originais até o PostgreSQL. **Extração e tipagem prontas; qualidade, Parquet e carga no banco são as próximas etapas.**
 
-- Modelo relacional em PostgreSQL com clientes, serviços, contratos, cobranças e servidores, utilizando chaves, restrições e tipos monetários decimais.
-- **25 relatórios SQL**, com CTEs, funções de janela e agregações para investigar receita recebida, inadimplência, concentração de clientes e evolução mensal.
-- Resultados exportados em CSV e exploração em notebooks com pandas e Matplotlib.
-- Notebooks de diagnóstico comercial e receita em andamento; o painel Streamlit possui a página inicial, com indicadores ainda previstos.
+- **Extract:** valida nome, estrutura e código da estação, e isola arquivos inválidos sem parar o lote. No ano de 2024, foram **565 arquivos e 4,96 milhões de linhas**.
+- **Transform:** unifica os formatos de 2000 a 2024 em um só esquema, com tipos definidos, horário em UTC e ausências (`-9999` ou vazio) convertidas em nulo.
+- **Monitoramento:** cada execução registra no log os arquivos aceitos, rejeitados e duplicados.
+- Suíte de testes em pytest com dados sintéticos, sem depender de banco ou de arquivos reais.
 
-🔗 [Modelo de dados](https://github.com/Victor-TelesF/Nexus-Cloud/blob/main/sql/models/model.sql) · [Consultas SQL](https://github.com/Victor-TelesF/Nexus-Cloud/tree/main/sql/analysis) · [Resultados](https://github.com/Victor-TelesF/Nexus-Cloud/tree/main/reports) · [Notebooks](https://github.com/Victor-TelesF/Nexus-Cloud/tree/main/notebooks)
+🔗 [Etapas do pipeline](https://github.com/Victor-TelesF/INMET-Weather-Pipeline#pipeline) · [Código](https://github.com/Victor-TelesF/INMET-Weather-Pipeline/tree/main/src/inmet_weather_pipeline) · [Testes](https://github.com/Victor-TelesF/INMET-Weather-Pipeline/tree/main/tests)
 
-#### 🌦️ [ClimateLab](https://github.com/Victor-TelesF/ClimateLab) · Engenharia de dados meteorológicos
+#### 📊 [Nexus Cloud](https://github.com/Victor-TelesF/Nexus-Cloud) · Análise financeira e de negócio
 
-**A análise começa na qualidade da leitura.** Laboratório de engenharia e análise de dados das estações automáticas do **INMET**, com foco atual na extração e preservação dos registros de origem.
+Da contratação ao dinheiro em caixa em uma empresa fictícia de nuvem B2B, com base sintética de **1.000 clientes, 5.000 contratos e 30.000 cobranças**.
 
-- Descoberta e leitura de CSVs anuais, separando metadados, cabeçalho e observações.
-- Preservação das medições como texto, incluindo zeros, campos vazios e sentinelas, para tratamento posterior.
-- Leitura em lote com avisos para arquivos inválidos e continuidade para os próximos arquivos.
-- Testes com pytest e CSVs sintéticos para exercitar formatos, contratos de leitura e cenários de erro.
+- **28 consultas em PostgreSQL** em cinco domínios de negócio, com CTEs e funções de janela.
+- **Dashboard em Streamlit** publicado, com seis seções: visão geral, receita, contratações, clientes, risco e operação.
+- **O que os dados mostram:** 46,6% da receita vem de Banco de dados, e 15,4% do valor cobrado está em atraso.
+- Resultados reproduzíveis, com semente e data-base fixas, manifesto de hashes e 60 testes automatizados.
 
-**Próximas etapas:** tratar datas, sentinelas e lacunas; preparar as séries para investigar extremos térmicos e períodos secos.
+🔗 [**Abrir o dashboard**](https://nexus-cloud-ykkthgg3bgcgwa4js88hjr.streamlit.app/) · [Consultas SQL](https://github.com/Victor-TelesF/Nexus-Cloud/tree/main/sql/analysis) · [Notebooks](https://github.com/Victor-TelesF/Nexus-Cloud/tree/main/notebooks) · [Resumo executivo](https://github.com/Victor-TelesF/Nexus-Cloud/blob/main/reports/executive_summary.md)
 
-🔗 [Arquitetura](https://github.com/Victor-TelesF/ClimateLab/blob/main/docs/arquitetura.md) · [Cenários e limites dos testes](https://github.com/Victor-TelesF/ClimateLab/blob/main/tests/README.md)
+#### 🧪 [SQL Lab](https://github.com/Victor-TelesF/sql-lab) · Prática de SQL com dados reais
 
-#### 📈 [API Performance Monitor](https://github.com/Victor-TelesF/api-performance-monitor) · Estatística aplicada a dados de latência
+Ambiente aberto que sobe um **PostgreSQL 17** no Docker já preenchido, com **mais de 230 desafios de SQL**.
 
-**Além da média:** uma API para explorar a distribuição dos tempos de resposta, identificar dispersão e investigar possíveis valores atípicos em datasets enviados pelo usuário.
+- Fontes públicas como USGS (terremotos), EIA (energia), GHCN (clima) e, na carga completa, **41 milhões de corridas de táxi** de Nova York.
+- Oito domínios sintéticos, entre eles comércio, finanças, telemetria e logística.
+- Cada fonte tem dicionário de dados, procedência e termos de uso documentados.
 
-- Persistência dos datasets em PostgreSQL e validação das medições.
-- Cálculo de percentis, variância, desvio padrão e identificação de possíveis outliers pelo intervalo interquartil.
-- Geração de histogramas, boxplots e outras visualizações em PNG com NumPy e Matplotlib.
-
-A coleta automática de APIs externas está prevista como evolução do projeto.
-
-🔗 [Documentação](https://github.com/Victor-TelesF/api-performance-monitor/tree/main/docs)
+🔗 [Como começar](https://github.com/Victor-TelesF/sql-lab#começar) · [Desafios](https://github.com/Victor-TelesF/sql-lab/blob/main/challenges/README.md) · [Catálogo de fontes](https://github.com/Victor-TelesF/sql-lab/blob/main/docs/datasets/README.md)
 
 ---
 
-### ⚡ Back-end e APIs de suporte
+### ⚡ APIs e back-end
 
-- **[FinTrack API](https://github.com/Victor-TelesF/FinTrack):** modelagem de ativos, operações e posições de investimento, com FastAPI, PostgreSQL, Docker e testes automatizados no GitHub Actions.
-- **[CotaFlow API](https://github.com/Victor-TelesF/CotaFlow-API):** registro de compras e vendas de ações e FIIs, autenticação JWT e avaliação de carteiras com cotações da brapi, sujeitas a cache e atraso.
+- **[API Performance Monitor](https://github.com/Victor-TelesF/api-performance-monitor):** estatísticas e gráficos de latência (percentis, dispersão e possíveis outliers) a partir de medições enviadas. [Swagger](https://api-performance-monitor-0vke.onrender.com/docs)
+- **[CotaFlow API](https://github.com/Victor-TelesF/CotaFlow-API):** compras, vendas e avaliação de carteiras de ações e FIIs, com JWT e cotações da brapi. [Swagger](https://cotaflow-api.onrender.com/docs) · [Frontend](https://cota-flow-web.vercel.app)
+- **[FinTrack API](https://github.com/Victor-TelesF/FinTrack):** rentabilidade de renda fixa, ações, FIIs e cripto em uma única carteira. [Swagger](https://fintrack-ye2t.onrender.com/docs)
 - **[server-lab](https://github.com/Victor-TelesF/server-lab):** exercícios de Python e back-end envolvendo similaridade por cosseno, heurísticas de rotas e simulação de movimento de projéteis.
 
 ---
