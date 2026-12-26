@@ -49,7 +49,7 @@ Também desenvolvo **APIs REST em FastAPI**, com **Docker**, testes em **pytest*
 
 #### 🌦️ [INMET Weather Pipeline](https://github.com/Victor-TelesF/INMET-Weather-Pipeline) · Engenharia de dados
 
-Pipeline para as séries históricas das estações meteorológicas automáticas do **INMET**, dos CSVs originais até o PostgreSQL. **Extração e tipagem prontas; qualidade, Parquet e carga no banco são as próximas etapas.**
+Pipeline para as séries históricas das estações meteorológicas automáticas do **INMET**, dos CSVs originais até o PostgreSQL. **Download, extração, tipagem e gravação em Parquet prontos; regras de qualidade e carga no banco são as próximas etapas.**
 
 - **Extract:** valida nome, estrutura e código da estação, e isola arquivos inválidos sem parar o lote. No ano de 2024, foram **565 arquivos e 4,96 milhões de linhas**.
 - **Transform:** unifica os formatos de 2000 a 2024 em um só esquema, com tipos definidos, horário em UTC e ausências (`-9999` ou vazio) convertidas em nulo.
